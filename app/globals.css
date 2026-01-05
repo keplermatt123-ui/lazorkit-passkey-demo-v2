@@ -18,7 +18,98 @@ body {
 
 /* Glass card */
 .card-glass {
-  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px) saturate(120%);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+/* Subtle noise + glow background */
+.hero-bg {
+  position: relative;
+}
+.hero-bg:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(124,58,237,0.08) 0.5px, transparent 0.5px);
+  background-size: 6px 6px;
+  opacity: 0.5;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+.hero-glow {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  left: 50%;
+  top: -10%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(124,58,237,0.18), transparent 40%);
+  filter: blur(60px);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* Button glow */
+.btn-glow {
+  transition: box-shadow 0.25s ease-out, transform 0.18s ease-out;
+}
+.btn-glow:hover {
+  box-shadow: 0 8px 30px rgba(124,58,237,0.28);
+  transform: translateY(-1px);
+}
+.btn-disabled {
+  box-shadow: none !important;
+}
+
+/* Small badge */
+.badge {
+  display: inline-block;
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  color: #EDE9FE;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Card entrance animation */
+.card-animate {
+  opacity: 0;
+  transform: translateY(-12px) scale(.995);
+  transition: opacity 700ms cubic-bezier(.2,.9,.2,1), transform 700ms cubic-bezier(.2,.9,.2,1);
+}
+.card-animate.in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Status text transitions */
+.status-wrap {
+  position: relative;
+  min-height: 1.25rem;
+}
+.status-text {
+  display: block;
+  position: absolute;
+  inset: 0;
+  transition: opacity 300ms ease-out, transform 300ms ease-out;
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.status-text.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .card-animate,
+  .btn-glow,
+  .status-text,
+  .hero-glow {
+    transition: none !important;
+    animation: none !important;
+  }
 }
