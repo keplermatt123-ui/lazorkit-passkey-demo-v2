@@ -1,14 +1,29 @@
-# Lazorkit Passkey Demo
+# Lazorkit Passkey Demo (v2)
 
-Demo Next.js + Tailwind UI for a Lazorkit passkey example.
+Lazorkit Passkey Demo (v2) showcases passkey-based, passwordless onboarding for web applications. Passkeys are modern, standards-based public-key credentials stored on the user’s device that replace passwords with stronger, phishing-resistant authentication. For Web3 and Solana UX, passkeys reduce onboarding friction by removing wallet-only flows and secret management, improving conversion and security. This demo focuses on the frontend UX: sign up, sign in, and a device-based passkey simulation to illustrate how passkeys streamline onboarding.
 
-Start dev:
+## Features
+- Passwordless authentication UX
+- Device-based passkey simulation
+- No wallet / no backend (UX-focused demo)
 
-```
-npm install
-npm run dev
-```
+## Live demo
+https://lazorkit-passkey-demo-v2.vercel.app/
 
-Notes:
-- This is a UI-only demo. No backend or personal data storage.
-- Uses Tailwind CSS and the App Router.
+## Tech stack
+- Next.js
+- React
+- Tailwind CSS
+- Vercel
+
+## Run locally
+1. Install dependencies:
+   ```
+   npm install
+   ```
+2. Start the dev server:
+   ```
+   npm run dev
+   ```
+
+Note: "This is a frontend UX demo to showcase passkey-based onboarding."
